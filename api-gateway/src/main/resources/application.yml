@@ -1,50 +1,54 @@
 spring:
   application:
     name: api-gateway
+  config:
+    import: "configserver:http://localhost:8888"
 
-  cloud:
-    gateway:
-      server:
-        webflux:
-          routes:
-            - id: order-micro-service
-              uri: lb://ORDER-MICRO-SERVICE
-              predicates:
-                - Path=/api/v1/orders/**
-              filters:
-                - StripPrefix=2
-                - name: LoggingOrdersFilter
- #              - name: Authentication
- #              - name: Authorization
- #                args:
- #                 allowedRoles: ADMIN, SUPER_ADMIN
+#ALL CONFIGURATION CHANGES MOVED TO CENTRAL CONFIG GIT REPO https://github.com/vikasghanwat/EcommerceMS-config-server.git
 
-            - id: inventory-micro-service
-              uri: lb://INVENTORY-MICRO-SERVICE
-              predicates:
-                - Path=/api/v1/inventory/**
-              filters:
-                - StripPrefix=2
-                - AddRequestHeader=X-Custom-Header, Vikas
-                - name: LoggingOrdersFilter
-                - name: Authentication
-
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
-
-jwt:
-  secretKey: asdfkasdf89as7dfasd9fyuakjshdfa87sdf8iasuhfjas9d8f7as8idfuhjasd89f7asdi8fu
-
-server:
-  port: 8080
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,gateway
-  endpoint:
-    gateway:
-      access: read-only
+#  cloud:
+#    gateway:
+#      server:
+#        webflux:
+#          routes:
+#            - id: order-micro-service
+#              uri: lb://ORDER-MICRO-SERVICE
+#              predicates:
+#                - Path=/api/v1/orders/**
+#              filters:
+#                - StripPrefix=2
+#                - name: LoggingOrdersFilter
+# #              - name: Authentication
+# #              - name: Authorization
+# #                args:
+# #                 allowedRoles: ADMIN, SUPER_ADMIN
+#
+#            - id: inventory-micro-service
+#              uri: lb://INVENTORY-MICRO-SERVICE
+#              predicates:
+#                - Path=/api/v1/inventory/**
+#              filters:
+#                - StripPrefix=2
+#                - AddRequestHeader=X-Custom-Header, Vikas
+#                - name: LoggingOrdersFilter
+#                - name: Authentication
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#
+#jwt:
+#  secretKey: asdfkasdf89as7dfasd9fyuakjshdfa87sdf8iasuhfjas9d8f7as8idfuhjasd89f7asdi8fu
+#
+#server:
+#  port: 8080
+#
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: health,info,gateway
+#  endpoint:
+#    gateway:
+#      access: read-only

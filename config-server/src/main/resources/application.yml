@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/vikasghanwat/EcommerceMS-config-server
+          username: vikasghanwat
+          password: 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
+          default-label: master
+
+server:
+  port: 8888
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
