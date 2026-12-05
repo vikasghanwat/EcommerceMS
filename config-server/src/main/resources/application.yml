@@ -7,7 +7,7 @@ spring:
         git:
           uri: https://github.com/vikasghanwat/EcommerceMS-config-server
           username: vikasghanwat
-          password: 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
+          password: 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
           default-label: master
 
 server:
